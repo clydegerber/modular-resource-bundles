@@ -22,13 +22,7 @@ public class LinksMessagesControl extends Control {
 
     @Override
     public String toBundleName(String baseName, Locale locale) {
-        if (locale.getVariant() != null) {
-            baseName = baseName.replace("core.LinksMessages", locale.getVariant() + ".internal.LinksMessages");
-            locale = new Locale(locale.getLanguage(), locale.getCountry());
-
-            return super.toBundleName(baseName, locale);
-        }
-
+        baseName = baseName.replace(".LinksMessages", ".internal.LinksMessages");
         return super.toBundleName(baseName, locale);
     }
 }

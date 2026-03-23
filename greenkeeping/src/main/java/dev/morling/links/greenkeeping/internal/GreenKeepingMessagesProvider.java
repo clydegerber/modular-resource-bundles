@@ -25,11 +25,8 @@ public class GreenKeepingMessagesProvider extends AbstractResourceBundleProvider
 
     @Override
     public ResourceBundle getBundle(String baseName, Locale locale) {
-        if (locale.getVariant().equals("greenkeeping")) {
-            locale = new Locale(locale.getLanguage(), locale.getCountry());
-            return super.getBundle(baseName.replace("core.LinksMessages", "greenkeeping.internal.LinksMessages"), locale);
-        }
-
-        return null;
+        // Redirect the baseName to the internal package.
+        baseName = baseName.replace(".LinksMessages", ".internal.LinksMessages");
+        return super.getBundle(baseName, locale);
     }
 }
