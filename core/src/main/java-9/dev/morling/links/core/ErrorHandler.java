@@ -15,16 +15,33 @@
  */
 package dev.morling.links.core;
 
-import java.util.Locale;
+import java.util.MissingResourceException;
 import java.util.ResourceBundle;
+import java.util.ServiceLoader;
+
+import dev.morling.links.core.spi.LinksMessagesProvider;
 
 public class ErrorHandler {
 
-    public String getErrorMessage(String key, UserContext context) {
-        String component = key.split("\\.")[0];
-        Locale locale = new Locale(context.getLocale().getLanguage(), context.getLocale().getCountry(), component);
-        ResourceBundle bundle = ResourceBundle.getBundle("dev.morling.links.core.LinksMessages", locale);
+    public String getErrorMessage(String component, String key, UserContext context) {
+        String bundleName = "dev.morling.links." + component + ".LinksMessages";
 
-        return "[User: " + context.getName() + "] " + bundle.getString(key);
+        ResourceBundle bundle = null;
+        if (getClass().getModule().isNamed()) {
+            for (LinksMessagesProvider provider : ServiceLoader.load(LinksMessagesProvider.class)) {
+                bundle = provider.getBundle(bundleName, context.getLocale());
+                if (bundle != null) break;
+            }
+        }
+
+        if (bundle == null) {
+            bundle = ResourceBundle.getBundle(bundleName, context.getLocale());
+        }
+
+        if (bundle != null) {
+            return "[User: " + context.getName() + "] " + bundle.getString(component + "." + key);
+        }
+        throw new MissingResourceException("Can't find bundle for base name " + bundleName,
+                bundleName, key);
     }
 }

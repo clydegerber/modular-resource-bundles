@@ -25,13 +25,18 @@ public class Main {
     public static void main(String[] args) {
         ErrorHandler errorHandler = new ErrorHandler();
 
-        String message = errorHandler.getErrorMessage("greenkeeping.greenclosed", new UserContext("Bob", Locale.US));
+        String message = errorHandler.getErrorMessage("greenkeeping", "greenclosed", new UserContext("Bob", Locale.US));
+        System.out.println(message);
         assert message.equals("[User: Bob] Green closed due to mowing");
 
-        message = errorHandler.getErrorMessage("greenkeeping.greenclosed", new UserContext("Herbert", Locale.GERMANY));
+        message = errorHandler.getErrorMessage("greenkeeping", "greenclosed", new UserContext("Herbert", Locale.GERMANY));
+        System.out.println(message);
         assert message.equals("[User: Herbert] Grün wegen Pflegearbeiten gesperrt");
 
-        message = errorHandler.getErrorMessage("tournament.fullybooked", new UserContext("Bob", Locale.US));
+        message = errorHandler.getErrorMessage("tournament", "fullybooked", new UserContext("Bob", Locale.US));
+        System.out.println(message);
         assert message.equals("[User: Bob] This tournament is fully booked");
+
+        System.out.println("All assertions passed.");
     }
 }

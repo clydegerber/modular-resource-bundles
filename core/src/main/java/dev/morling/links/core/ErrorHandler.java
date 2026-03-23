@@ -15,18 +15,16 @@
  */
 package dev.morling.links.core;
 
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 import dev.morling.links.core.internal.LinksMessagesControl;
 
 public class ErrorHandler {
 
-    public String getErrorMessage(String key, UserContext context) {
-        String component = key.split("\\.")[0];
-        Locale locale = new Locale(context.getLocale().getLanguage(), context.getLocale().getCountry(), component);
-        ResourceBundle bundle = ResourceBundle.getBundle("dev.morling.links.core.LinksMessages", locale, new LinksMessagesControl());
+    public String getErrorMessage(String component, String key, UserContext context) {
+        String bundleName = "dev.morling.links." + component + ".LinksMessages";
+        ResourceBundle bundle = ResourceBundle.getBundle(bundleName, context.getLocale(), new LinksMessagesControl());
 
-        return "[User: " + context.getName() + "] " + bundle.getString(key);
+        return "[User: " + context.getName() + "] " + bundle.getString(component + "." + key);
     }
 }
